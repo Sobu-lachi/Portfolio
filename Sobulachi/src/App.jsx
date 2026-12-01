@@ -92,8 +92,7 @@ function Hero() {
           <br />& Content Creator
         </h1>
         <p className="mx-auto mt-6 max-w-md text-base text-black/70 dark:text-white/70 sm:text-lg md:mx-0">
-          I create engaging videos and visual content that stop the scroll and tell your story.
-        </p>
+          I turn you raw footage into engaging and scroll stopping visual stories</p>
         <div className="mt-8 flex text-xs md:text-base flex-row items-center justify-center gap-3 w-full md:justify-start">
           <a href="#editing" className={btnPink}>Explore My Work</a>
           <a href="#contact" className={btnLight}>Let's Collaborate</a>
@@ -319,8 +318,8 @@ function WhyWorkWithMe() {
               More Than Just The Edit.
             </h2>
             <p className="mt-4 text-lg text-black/70 dark:text-white/70">
-              Great creative work goes beyond the final output.
-              Here's what you can expect when we work together.
+              A beautiful creative piece goes beyond the final output.
+              Here's what you should expect when we work together.
             </p>
           </div>
 
@@ -352,7 +351,7 @@ function WhyWorkWithMe() {
 
 
 
-const CAPTIONS = ["Behind the lens", "On set", "Late-night edits", "Creative mode", "Good vibes"]; // edit freely
+// const CAPTIONS = ["Behind the lens", "On set", "Late-night edits", "Creative mode", "Good vibes"]; // edit freely
 
 /* Coverflow carousel: centred polaroid, smaller frames receding on both sides */
 function AboutCarousel() {
@@ -410,23 +409,20 @@ function AboutCarousel() {
           x0.current = null;
         }}
       >
-        {CAROUSEL.map((src, k) => {
+        {CAROUSEL.map((image, k) => {
           const off = offsetOf(k);
 
           return (
-            <figure
-              key={k}
-              onClick={() => off !== 0 && go(off)}
-              style={slot(off)}
-              className={`absolute top-1/2 flex flex-col overflow-hidden rounded-2xl bg-white p-1.5 shadow-xl ring-1 ring-black/10 transition-all duration-700 ease-out dark:p-0 dark:bg-transparent sm:rounded-sm sm:p-[1.5%] ${
-                off !== 0 ? "cursor-pointer" : ""
-              }`}
-            >
+            <figure key={image.id} onClick={() => off !== 0 && go(off)} style={slot(off)} className={`absolute 
+              top-1/2 flex flex-col overflow-hidden rounded-2xl bg-white p-1.5 
+              shadow-xl ring-1 ring-black/10 transition-all duration-700 ease-out
+              dark:bg-transparent sm:rounded-sm sm:p-[1.5%] ${
+              off !== 0 ? "cursor-pointer" : ""}`}>
               <img
-                src={src}
-                alt={`Photo ${k + 1}`}
+                src={image.src}
+                alt={image.alt}
                 draggable={false}
-                className="min-h-0 w-full flex-1 rounded-xl object-cover sm:rounded-2xl"
+                className="min-h-0 w-full flex-1 rounded-xl object-cover sm:rounded-2xl border border-transparent dark:border-white dark:border-4"
               />
 
               <figcaption
@@ -434,7 +430,7 @@ function AboutCarousel() {
                   off === 0 ? "h-6 opacity-100 sm:h-8" : "h-0 opacity-0"
                 }`}
               >
-                {CAPTIONS[k % CAPTIONS.length]}
+                {/* {CAPTIONS[k % CAPTIONS.length]} */}
               </figcaption>
             </figure>
           );
@@ -459,15 +455,16 @@ function About() {
         <Heading kicker="Hi, I'm Amaewhule Sobulachi">About Me</Heading>
 
         <div className="space-y-4 text-base text-black/75 dark:text-white/75 sm:text-lg">
+          <p>Just a girl with a love for videos, storytelling and turning random ideas into things people actually want to watch.</p>
           <p>
-            Placeholder: I'm a video editor and UGC creator who loves turning ideas into stories people actually want to watch.
-          </p>
+            I'm a video editor and content creator. I edit educational content, personal brand videos and short promotional reels,
+            helping creators and brands communicate their ideas in more engaging ways.</p>
           <p>
-            Placeholder: I edit for creators and brands, and I also film honest, relatable content in front of the camera.
+            Outside editing for others, I create content of my own, explore creative ideas and document bits of life as I go.
           </p>
-          <p>
-            Placeholder: Working with me means clear communication, quick feedback loops and videos with real attention to detail.
-          </p>
+          <p>I love the process of taking an idea and figuring out how to bring it to life visually.
+            And that's what I hope to bring to every project I work on.</p>
+                    
         </div>
       </Reveal>
     </section>
@@ -603,3 +600,7 @@ export default function App() {
     </div>
   );
 }
+
+
+
+// Handle captions later
