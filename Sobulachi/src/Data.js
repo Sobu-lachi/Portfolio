@@ -19,8 +19,8 @@ export const NAV = [
 //  ["UGC", "#ugc"],
 
 // Sample CC0 clip (MDN). Replace `src` with your own videos; `poster` is optional.
-const SAMPLE = "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
-const img = (seed, w = 600, h = 800) => `https://picsum.photos/seed/${seed}/${w}/${h}`;
+const SAMPLE = "";
+const img = (seed, w = 600, h = 800) => ``;
 
 export const HERO_IMAGE = creatorImage;
 
