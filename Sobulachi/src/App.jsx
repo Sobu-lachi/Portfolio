@@ -92,7 +92,7 @@ function Hero() {
           <br />& Content Creator
         </h1>
         <p className="mx-auto mt-6 max-w-md text-base text-black/70 dark:text-white/70 sm:text-lg md:mx-0">
-          I turn you raw footage into engaging and scroll stopping visual stories</p>
+          I turn your raw footage into engaging and scroll-stopping visual stories</p>
         <div className="mt-8 flex text-xs md:text-base flex-row items-center justify-center gap-3 w-full md:justify-start">
           <a href="#editing" className={btnPink}>Explore My Work</a>
           <a href="#contact" className={btnLight}>Let's Collaborate</a>
@@ -579,13 +579,68 @@ function Footer() {
   );
 }
 
+function LoadingScreen() {
+  return (
+    <div className="fixed inset-0 z-[100] grid place-items-center bg-white text-black dark:bg-neutral-950 dark:text-white" role="status" aria-live="polite">
+      <div className="flex items-center gap-4">
+        <span aria-hidden="true" className="h-10 w-10 animate-spin rounded-full border-4 border-pink-500/25 border-t-pink-500" />
+        <span className={`${display} text-3xl`}>Loading</span>
+      </div>
+    </div>
+  );
+}
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === "dark";
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    let loadListener;
+
+    const waitForPageLoad = () => {
+      if (document.readyState === "complete") return Promise.resolve();
+
+      return new Promise((resolve) => {
+        loadListener = resolve;
+        window.addEventListener("load", loadListener, { once: true });
+      });
+    };
+
+    const waitForImage = (image) => {
+      if (image.complete) return Promise.resolve();
+
+      return new Promise((resolve) => {
+        const finish = () => {
+          image.removeEventListener("load", finish);
+          image.removeEventListener("error", finish);
+          resolve();
+        };
+        image.addEventListener("load", finish, { once: true });
+        image.addEventListener("error", finish, { once: true });
+        if (image.complete) finish();
+      });
+    };
+
+    const waitForContent = async () => {
+      await waitForPageLoad();
+      await Promise.all(Array.from(document.images, waitForImage));
+      if (document.fonts?.ready) await document.fonts.ready;
+      if (!cancelled) setIsLoading(false);
+    };
+
+    waitForContent();
+
+    return () => {
+      cancelled = true;
+      if (loadListener) window.removeEventListener("load", loadListener);
+    };
+  }, []);
 
   return (
-    <div className={`min-h-screen font-body transition-colors ${isDark ? "dark bg-neutral-950 text-white" : "bg-white text-black"}`}>
+    <div aria-busy={isLoading} className={`min-h-screen font-body transition-colors ${isDark ? "dark bg-neutral-950 text-white" : "bg-white text-black"}`}>
+      {isLoading && <LoadingScreen />}
       <Nav isDark={isDark} toggleTheme={toggleTheme} />
       <main>
         <Hero />
