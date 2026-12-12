@@ -584,7 +584,7 @@ function LoadingScreen() {
     <div className="fixed inset-0 z-[100] grid place-items-center bg-white text-black dark:bg-neutral-950 dark:text-white" role="status" aria-live="polite">
       <div className="flex items-center gap-4">
         <span aria-hidden="true" className="h-10 w-10 animate-spin rounded-full border-4 border-pink-500/25 border-t-pink-500" />
-        <span className={`${display} text-3xl`}>Loading</span>
+        <span className={`${display} text-3xl`}></span>
       </div>
     </div>
   );

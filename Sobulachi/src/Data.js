@@ -1,6 +1,7 @@
 import creatorImage from './assets/creatorImage.jpeg'
 import edit1 from './assets/edit1.jpg'
 import edit2 from './assets/edit2.jpg'
+import edit3 from './assets/edit3.jpg'
 import about1 from './assets/20261027_154751.jpg'
 import about2 from './assets/20261201_083747.jpg'
 import about3 from './assets/IMG-20261009-WA0062.jpg'
@@ -39,7 +40,11 @@ export const EDITING = [
     src: "https://ik.imagekit.io/pyy7iucfe/1127(1).mp4",
     poster: edit2,
   },
-  { id: "edit-3", title: "Sample Edit 3", src: SAMPLE, poster: img("edit3") },
+  { id: "edit-3",
+    title: "Sample Edit 3",
+    src: "https://ik.imagekit.io/pyy7iucfe/Afking%20INTRO.mp4",
+    poster:edit3
+  },
   { id: "edit-4", title: "Sample Edit 4", src: SAMPLE, poster: img("edit4") },
 ];
 
