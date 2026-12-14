@@ -165,27 +165,103 @@ const Heading = ({ kicker, children }) => (
 );
 
 
+function EditingItem({ item, soundId, setSoundId, open, onToggle }) {
+  return (
+    <article className="min-w-0 overflow-hidden rounded-3xl border border-black/10 bg-slate-100 shadow-sm transition hover:shadow-lg dark:border-white/10 dark:bg-neutral-900">
+      <VideoCard item={item} soundId={soundId} setSoundId={setSoundId} />
+
+      <div className="p-2 sm:p-3">
+        <div className="flex min-w-0 items-center justify-between gap-2">
+          <h3 className={`${display} min-w-0 truncate text-sm text-pink-500 sm:text-base`}>
+            {item.title}
+          </h3>
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              onToggle();
+            }}
+            aria-expanded={open}
+            aria-controls={`${item.id}-details`}
+            className="flex shrink-0 items-center gap-1 rounded-full px-2.5 py-2 text-xs font-bold text-pink-500 transition hover:bg-pink-500 hover:text-white md:border md:border-pink-500"
+          >
+            <span className="hidden sm:inline">{open ? "See Less" : "See More"}</span>
+            <ChevronDown
+              size={15}
+              className={`shrink-0 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+            />
+          </button>
+        </div>
+
+        <div
+          id={`${item.id}-details`}
+          className={`grid transition-all duration-300 ${
+            open ? "mt-4 grid-rows-[1fr]" : "grid-rows-[0fr]"
+          }`}
+        >
+          <div className="overflow-hidden text-sm text-black/70 dark:text-white/70">
+            <dl className="space-y-3">
+              <div>
+                <dt className="font-bold text-black dark:text-white">Description</dt>
+                <dd>{item.description}</dd>
+              </div>
+              <div>
+                <dt className="font-bold text-black dark:text-white">Objective</dt>
+                <dd>{item.objective}</dd>
+              </div>
+              <div>
+                <dt className="font-bold text-black dark:text-white">Details</dt>
+                <dd>{item.details}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 function Editing() {
   const [soundId, setSoundId] = useState(null);
+  const [openItemId, setOpenItemId] = useState(null);
+  const [showAll, setShowAll] = useState(false);
+  const initialVideoCount = 4;
+  const visibleVideos = showAll ? EDITING : EDITING.slice(0, initialVideoCount);
 
   return (
     <section
       id="editing"
-      className="mx-auto max-w-7xl bg-gray-200 px-4 py-16 dark:bg-zinc-900 sm:px-6 sm:py-20 lg:px-10 lg:py-24"
+      className="mx-auto max-w-7xl bg-gray-200 px-4 py-16 dark:bg-zinc-900 sm:px-6 sm:py-20 lg:px-10 lg:py-16"
     >
       <Reveal>
         <Heading kicker="Selected work">Video Editing</Heading>
 
-        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-          {EDITING.map((v) => (
-            <VideoCard
-              key={v.id}
-              item={v}
+        <div id="editing-grid" className="grid grid-cols-2 items-start gap-3 sm:gap-5 lg:grid-cols-4">
+          {visibleVideos.map((item) => (
+            <EditingItem
+              key={item.id}
+              item={item}
               soundId={soundId}
               setSoundId={setSoundId}
+              open={openItemId === item.id}
+              onToggle={() => setOpenItemId((currentId) => currentId === item.id ? null : item.id)}
             />
           ))}
         </div>
+        {EDITING.length > initialVideoCount && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll(!showAll)}
+              aria-expanded={showAll}
+              aria-controls="editing-grid"
+              className={`${btnPink}`}
+            >
+              {showAll ? "See fewer videos" : "See all videos"}
+              <ChevronDown className={`transition-transform duration-300 ${showAll ? "rotate-180" : ""}`} size={18} />
+            </button>
+          </div>
+        )}
       </Reveal>
     </section>
   );
