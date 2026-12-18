@@ -134,7 +134,7 @@ function VideoCard({ item, soundId, setSoundId }) {
   return (
     <div
       tabIndex={0} role="group" aria-label={`Video preview: ${item.title || item.brand}`}
-      className="group relative aspect-[9/13] sm-aspect-[9/14] overflow-hidden rounded-3xl border border-black/10 bg-black shadow-md transition hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-pink-500"
+      className="group relative aspect-[9/16] overflow-hidden rounded-3xl border border-black/10 bg-black shadow-md transition hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-pink-500"
       onPointerEnter={(e) => { touch.current = e.pointerType !== "mouse"; if (!touch.current) start(); }}
       onPointerLeave={(e) => { if (e.pointerType === "mouse") stop(); }}
       onClick={() => touch.current && (playing ? stop() : start())}
@@ -144,7 +144,7 @@ function VideoCard({ item, soundId, setSoundId }) {
       {!ready && <div className="absolute inset-0 animate-pulse bg-neutral-800" />}
       <video ref={vid} src={item.src} poster={item.poster} muted loop playsInline preload="metadata"
         onLoadedData={() => setReady(true)} onError={() => setReady(true)}
-        className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+        className="h-full w-full object-contain" />
       {!playing && <div className="pointer-events-none absolute inset-0 grid place-items-center"><span className="rounded-full bg-white/90 p-4"><Play className="fill-black" /></span></div>}
       <button onClick={toggleSound} aria-pressed={sound} aria-label={sound ? "Mute video" : "Unmute video"}
         className={`absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full backdrop-blur transition ${sound ? "bg-pink-500 text-white" : "bg-white/80 text-black hover:bg-white"}`}>
